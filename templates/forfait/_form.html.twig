@@ -1,0 +1,33 @@
+{{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        {{ form_label(form.nom) }}
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.nom) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_label(form.dureeMois) }}
+        {{ form_widget(form.dureeMois, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.dureeMois) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_label(form.prix) }}
+        {{ form_widget(form.prix, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.prix) }}
+    </div>
+
+    <div class="col-12">
+        {{ form_label(form.description) }}
+        {{ form_widget(form.description, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.description) }}
+    </div>
+</div>
+
+<div class="mt-4">
+    <button class="btn btn-success">{{ button_label|default('Enregistrer') }}</button>
+</div>
+
+{{ form_end(form) }}

@@ -1,0 +1,88 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Abonnements{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    {# Affichage des messages flash #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-card-list"></i> Liste des Abonnements</h4>
+            <a href="{{ path('receptionist_abonnement_new') }}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Créer un nouvel abonnement
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Nom</th>
+                        <th>Prix</th>
+                        <th>Durée (jours)</th>
+                        <th>Description</th>
+                        <th>Abonné</th>
+                        <th>Jours restants</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for abonnement in abonnements %}
+                    <tr>
+                        <td>{{ abonnement.nom }}</td>
+                        <td>{{ abonnement.prix }} DT</td>
+                        <td>{{ abonnement.dureeJours }}</td>
+                        <td>{{ abonnement.description|u.truncate(50) }}</td>
+                        <td>
+                            {% if abonnement.abonne is not null %}
+                                {{ abonnement.abonne.nom }} {{ abonnement.abonne.prenom }}
+                            {% else %}
+                                <em>Aucun abonné</em>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% set dateFin = abonnement.createdAt|date_modify('+' ~ abonnement.dureeJours ~ ' days') %}
+                            {% set joursRestants = (dateFin|date('U') - "now"|date('U')) // 86400 %}
+                            {% if joursRestants >= 0 %}
+                                {{ joursRestants }} jour(s)
+                            {% else %}
+                                Expiré
+                            {% endif %}
+                        </td>
+                        <td class="d-flex gap-1">
+                            <a href="{{ path('receptionist_abonnement_show', {'id': abonnement.id}) }}" class="btn btn-sm btn-info" title="Voir">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ path('receptionist_abonnement_edit', {'id': abonnement.id}) }}" class="btn btn-sm btn-warning" title="Modifier">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <form method="post"
+                                  action="{{ path('receptionist_abonnement_delete', {'id': abonnement.id}) }}"
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer cet abonnement ?');"
+                                  style="display:inline-block;">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ abonnement.id) }}">
+                                <button class="btn btn-sm btn-danger" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">Aucun abonnement trouvé.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

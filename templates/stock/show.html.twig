@@ -1,0 +1,34 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Détail du Stock{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2>Détails du Stock</h2>
+
+    <table class="table table-bordered mt-3">
+        <tr><th>Nom</th><td>{{ stock.nom }}</td></tr>
+        <tr><th>Catégorie</th><td>{{ stock.categorie }}</td></tr>
+        <tr><th>Quantité</th><td>{{ stock.quantite }}</td></tr>
+        <tr><th>Seuil</th><td>{{ stock.seuil }}</td></tr>
+        <tr><th>Produit associé</th><td>{{ stock.produit.nom }}</td></tr>
+    </table>
+
+    <div class="mt-3 d-flex align-items-center gap-2">
+        <a href="{{ path('app_stock_index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+        <a href="{{ path('app_stock_edit', {'id': stock.id}) }}" class="btn btn-warning">
+            <i class="bi bi-pencil-square"></i> Modifier
+        </a>
+        <form method="post" action="{{ path('app_stock_delete', {'id': stock.id}) }}" 
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce stock ?');" 
+              style="display:inline-block;">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ stock.id) }}">
+            <button class="btn btn-danger">
+                <i class="bi bi-trash"></i> Supprimer
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

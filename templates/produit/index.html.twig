@@ -1,0 +1,53 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Gestion des Produits{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Liste des Produits</h2>
+
+    <div class="mb-3 text-end">
+        <a href="{{ path('app_produit_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Nouveau Produit
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Prix Achat</th>
+                <th>Prix Vente</th>
+                <th>Catégorie</th>
+                <th>Description</th>
+               
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for produit in produits %}
+            <tr>
+                <td>{{ produit.nom }}</td>
+                <td>{{ produit.prixAchat }} DT</td>
+                <td>{{ produit.prixVente }} DT</td>
+                <td><span class="badge bg-info text-dark">{{ produit.categorie }}</span></td>
+                <td>{{ produit.description|u.truncate(50) }}</td>
+                
+                <td>
+                    <a href="{{ path('app_produit_show', {'id': produit.id}) }}" class="btn btn-sm btn-outline-primary me-1">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <a href="{{ path('app_produit_edit', {'id': produit.id}) }}" class="btn btn-sm btn-outline-warning">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="7" class="text-center text-muted">Aucun produit trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

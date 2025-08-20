@@ -1,0 +1,37 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Forfait index - Receptionist{% endblock %}
+
+{% block body %}
+    <h1>Forfaits (Receptionist)</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Durée (mois)</th>
+                <th>Prix</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for forfait in forfaits %}
+            <tr>
+                <td>{{ forfait.nom }}</td>
+                <td>{{ forfait.dureeMois }}</td>
+                <td>{{ forfait.prix }}</td>
+                <td>{{ forfait.description }}</td>
+                <td>
+                    <a href="{{ path('receptionist_forfait_show', {'id': forfait.id}) }}">show</a>
+                    {# No edit or delete links for receptionist #}
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="5">No forfaits found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

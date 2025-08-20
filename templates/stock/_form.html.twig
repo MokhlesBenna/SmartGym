@@ -1,0 +1,39 @@
+{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+
+<div class="row g-3">
+    <div class="col-md-6">
+        {{ form_label(form.nom, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.nom, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.nom) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_label(form.categorie, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.categorie, {'attr': {'class': 'form-control'}}) }}
+        {{ form_errors(form.categorie) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_label(form.quantite, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.quantite, {'attr': {'class': 'form-control', 'min': 0}}) }}
+        {{ form_errors(form.quantite) }}
+    </div>
+
+    <div class="col-md-6">
+        {{ form_label(form.seuil, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.seuil, {'attr': {'class': 'form-control', 'min': 0}}) }}
+        {{ form_errors(form.seuil) }}
+    </div>
+
+    <div class="col-12">
+        {{ form_label(form.produit, null, {'label_attr': {'class': 'form-label'}}) }}
+        {{ form_widget(form.produit, {'attr': {'class': 'form-select'}}) }}
+        {{ form_errors(form.produit) }}
+    </div>
+</div>
+
+<div class="mt-4">
+    <button class="btn btn-primary">{{ button_label|default('Enregistrer') }}</button>
+</div>
+
+{{ form_end(form) }}

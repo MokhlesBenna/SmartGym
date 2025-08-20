@@ -1,0 +1,33 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Détail du Forfait{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2>Détails du Forfait</h2>
+
+    <table class="table table-bordered mt-3">
+        <tr><th>Nom</th><td>{{ forfait.nom }}</td></tr>
+        <tr><th>Durée (mois)</th><td>{{ forfait.dureeMois }}</td></tr>
+        <tr><th>Prix</th><td>{{ forfait.prix }} DT</td></tr>
+        <tr><th>Description</th><td>{{ forfait.description }}</td></tr>
+    </table>
+
+    <div class="mt-3 d-flex align-items-center gap-2">
+        <a href="{{ path('admin_forfait_index') }}" class="btn btn-secondary">
+            <i class="bi bi-arrow-left"></i> Retour
+        </a>
+        <a href="{{ path('admin_forfait_edit', {'id': forfait.id}) }}" class="btn btn-warning">
+            <i class="bi bi-pencil-square"></i> Modifier
+        </a>
+        <form method="post" action="{{ path('admin_forfait_delete', {'id': forfait.id}) }}" 
+              onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce forfait ?');" 
+              style="display:inline-block;">
+            <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ forfait.id) }}">
+            <button class="btn btn-danger">
+                <i class="bi bi-trash"></i> Supprimer
+            </button>
+        </form>
+    </div>
+</div>
+{% endblock %}

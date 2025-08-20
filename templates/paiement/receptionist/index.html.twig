@@ -1,0 +1,100 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Gestion des Paiements{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    {# Affichage des messages flash #}
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label == 'error' ? 'danger' : label }} alert-dismissible fade show" role="alert">
+                {{ message }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        {% endfor %}
+    {% endfor %}
+
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-transparent d-flex justify-content-between align-items-center">
+            <h4 class="mb-0"><i class="bi bi-currency-dollar"></i> Liste des Paiements</h4>
+            <a href="{{ path('receptionist_paiement_new') }}" class="btn btn-success">
+                <i class="bi bi-plus-circle"></i> Créer un nouveau paiement
+            </a>
+        </div>
+
+        <div class="card-body p-0">
+            <table class="table table-hover table-bordered align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Date de Paiement</th>
+                        <th>Montant</th>
+                        <th>Méthode de paiement</th>
+                        <th>Abonné</th>
+                        <th>Abonnement</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for paiement in paiements %}
+                    <tr>
+                        <td>{{ paiement.datePaiement ? paiement.datePaiement|date('Y-m-d H:i:s') : '—' }}</td>
+                        <td>{{ paiement.montant }} DT</td>
+                        <td><span class="badge bg-info text-dark">{{ paiement.methode }}</span></td>
+                        <td>
+                            {% if paiement.abonne %}
+                                {{ paiement.abonne.nom }} {{ paiement.abonne.prenom }}
+                            {% else %}
+                                <em>—</em>
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if paiement.abonnement %}
+                                {{ paiement.abonnement.nom }}
+                            {% else %}
+                                <em>—</em>
+                            {% endif %}
+                        </td>
+                        <td class="d-flex gap-1">
+                            <a href="{{ path('receptionist_paiement_show', {'id': paiement.id}) }}" class="btn btn-sm btn-info" title="Voir">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <a href="{{ path('receptionist_paiement_edit', {'id': paiement.id}) }}" class="btn btn-sm btn-warning" title="Modifier">
+                                <i class="bi bi-pencil-square"></i>
+                            </a>
+                            <form method="post"
+                                  action="{{ path('receptionist_paiement_delete', {'id': paiement.id}) }}"
+                                  onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce paiement ?');"
+                                  style="display:inline-block;">
+                                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ paiement.id) }}">
+                                <button class="btn btn-sm btn-danger" title="Supprimer">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="6" class="text-center text-muted">Aucun paiement trouvé.</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+{# Script pour auto-fermer les alertes au bout de 5 secondes #}
+<script>
+    window.addEventListener('DOMContentLoaded', (event) => {
+        const alerts = document.querySelectorAll('.alert-dismissible');
+        alerts.forEach(alert => {
+            setTimeout(() => {
+                // Bootstrap 5 recommande d'utiliser la méthode hide()
+                let bsAlert = bootstrap.Alert.getOrCreateInstance(alert);
+                bsAlert.close();
+            }, 1000);
+        });
+    });
+</script>
+{% endblock %}

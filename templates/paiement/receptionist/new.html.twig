@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Nouveau Paiement{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card shadow-lg border-0 rounded-3">
+        <div class="card-header bg-succes text-white d-flex align-items-center">
+            <h4 class="mb-0"><i class="bi bi-plus-circle"></i> Créer un nouveau paiement</h4>
+        </div>
+
+        <div class="card-body">
+            {{ include('paiement/_form.html.twig', {'button_label': 'Créer'}) }}
+        </div>
+
+        <div class="card-footer">
+            <a href="{{ path('app_paiement_index') }}" class="btn btn-secondary">
+                <i class="bi bi-arrow-left"></i> Retour à la liste
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,312 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Tableau de Bord - Admin{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4" style="background:#f8f9fa;">
+    <h2 class="mb-5 fw-bold text-dark text-center" style="letter-spacing:1px;">Tableau de bord Administrateur</h2>
+    <div class="row g-4 justify-content-center">
+        <!-- Ligne 1 -->
+        <div class="col-12 col-md-6 d-flex">
+            <div class="card shadow border-0 flex-fill mb-4">
+                <div class="card-body">
+                    <h6 class="card-title text-primary fw-bold mb-3">
+                        <i class="bi bi-people-fill me-2"></i>Abonnés
+                    </h6>
+                    <ul class="list-unstyled mb-3 small">
+                        <li><strong>Total :</strong> {{ totalAbonnes }}</li>
+                        <li><span class="text-success">Actifs :</span> {{ abonnesActifs }}</li>
+                        <li><span class="text-danger">Inactifs :</span> {{ abonnesInactifs }}</li>
+                    </ul>
+                    <div class="mx-auto" style="max-width:220px;">
+                        <canvas id="abonnesChart" height="140"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="card shadow border-0 flex-fill mb-4">
+                <div class="card-body">
+                    <h6 class="card-title text-success fw-bold mb-3">
+                        <i class="bi bi-card-checklist me-2"></i>Abonnements
+                    </h6>
+                    <ul class="list-unstyled mb-3 small">
+                        <li><strong>Total :</strong> {{ totalAbonnements }}</li>
+                    </ul>
+                    <div class="mx-auto" style="max-width:220px;">
+                        <canvas id="abonnementsChart" height="140"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Ligne 2 -->
+        <div class="col-12 col-md-6 d-flex">
+            <div class="card shadow border-0 flex-fill mb-4">
+                <div class="card-body">
+                    <h6 class="card-title text-info fw-bold mb-3">
+                        <i class="bi bi-box-seam me-2"></i>Produits
+                    </h6>
+                    <ul class="list-unstyled mb-3 small">
+                        <li><strong>Total produits :</strong> {{ totalProduits }}</li>
+                        <li><strong>Stock total :</strong> {{ totalStock }}</li>
+                    </ul>
+                    <div class="mx-auto" style="max-width:220px;">
+                        <canvas id="produitsChart" height="140"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-md-6 d-flex">
+            <div class="card shadow border-0 flex-fill mb-4">
+                <div class="card-body">
+                    <h6 class="card-title text-warning fw-bold mb-3">
+                        <i class="bi bi-star me-2"></i>Forfaits
+                    </h6>
+                    <ul class="list-unstyled mb-3 small">
+                        <li><strong>Total :</strong> {{ totalForfaits }}</li>
+                        {% for nom, count in forfaitStats %}
+                            <li>{{ nom }} : {{ count }} abonnements</li>
+                        {% endfor %}
+                    </ul>
+                    <div class="mx-auto" style="max-width:220px;">
+                        <canvas id="forfaitsChart" height="140"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Ligne 3 -->
+        <div class="col-12 d-flex justify-content-center">
+            <div class="card shadow border-0 flex-fill mb-4" style="max-width:700px; width:100%;">
+                <div class="card-body">
+                    <h6 class="card-title text-danger fw-bold mb-3 text-center">
+                        <i class="bi bi-cash-coin me-2"></i>Paiements
+                    </h6>
+                    <ul class="list-unstyled mb-3 small text-center">
+                        <li><strong>Total paiements :</strong> {{ totalPaiements }}</li>
+                        <li><strong>Revenu total :</strong> {{ revenuTotal|number_format(2, '.', ' ') }} DT</li>
+                    </ul>
+                    <div class="mx-auto" style="max-width:400px;">
+                        <canvas id="paiementsChart" height="180"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        Chart.defaults.font.family = "'Segoe UI', 'Roboto', 'Arial', sans-serif";
+        Chart.defaults.font.size = 15;
+        Chart.defaults.plugins.legend.labels.boxWidth = 18;
+        Chart.defaults.plugins.legend.labels.boxHeight = 18;
+
+        // Abonnés Chart
+        new Chart(document.getElementById('abonnesChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Actifs', 'Inactifs'],
+                datasets: [{
+                    data: [{{ abonnesActifs }}, {{ abonnesInactifs }}],
+                    backgroundColor: ['#198754', '#dc3545'],
+                    borderWidth: 3,
+                    borderColor: '#fff'
+                }]
+            },
+            options: {
+                responsive: true,
+                cutout: '65%',
+                plugins: {
+                    legend: {position: 'bottom'},
+                    tooltip: {enabled: true}
+                }
+            }
+        });
+
+        // Abonnements Chart
+        new Chart(document.getElementById('abonnementsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Total Abonnements'],
+                datasets: [{
+                    label: 'Abonnements',
+                    data: [{{ totalAbonnements }}],
+                    backgroundColor: '#198754',
+                    borderRadius: 16,
+                    maxBarThickness: 48
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                plugins: {legend: {display: false}},
+                scales: {
+                    x: {grid: {display: false}, beginAtZero: true},
+                    y: {grid: {display: false}}
+                }
+            }
+        });
+
+        // Produits Chart
+        new Chart(document.getElementById('produitsChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Produits', 'Stock'],
+                datasets: [{
+                    label: 'Produits',
+                    data: [{{ totalProduits }}, 0],
+                    backgroundColor: '#0dcaf0'
+                },{
+                    label: 'Stock',
+                    data: [0, {{ totalStock }}],
+                    backgroundColor: '#6c757d'
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {legend: {position: 'bottom'}},
+                scales: {
+                    x: {stacked: true, grid: {display: false}},
+                    y: {stacked: true, grid: {display: false}, beginAtZero: true}
+                }
+            }
+        });
+
+        // Forfaits Chart
+        new Chart(document.getElementById('forfaitsChart'), {
+            type: 'radar',
+            data: {
+                labels: [{% for nom, count in forfaitStats %}'{{ nom }}'{% if not loop.last %}, {% endif %}{% endfor %}],
+                datasets: [{
+                    label: 'Popularité',
+                    data: [{% for nom, count in forfaitStats %}{{ count }}{% if not loop.last %}, {% endif %}{% endfor %}],
+                    backgroundColor: 'rgba(255,193,7,0.2)',
+                    borderColor: '#ffc107',
+                    pointBackgroundColor: '#fd7e14',
+                    pointBorderColor: '#ffc107',
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {position: 'top'},
+                    tooltip: {enabled: true}
+                },
+                scales: {
+                    r: {
+                        angleLines: {color: '#eee'},
+                        grid: {color: '#f8f9fa'},
+                        pointLabels: {color: '#212529', font: {weight: 'bold'}}
+                    }
+                }
+            }
+        });
+
+        // Paiements Chart
+        new Chart(document.getElementById('paiementsChart'), {
+            type: 'line',
+            data: {
+                labels: ['Paiements', 'Revenu'],
+                datasets: [{
+                    label: 'Montant',
+                    data: [{{ totalPaiements }}, {{ revenuTotal|number_format(2, '.', '') }}],
+                    fill: true,
+                    borderColor: '#dc3545',
+                    backgroundColor: 'rgba(220,53,69,0.1)',
+                    pointBackgroundColor: '#198754',
+                    pointBorderColor: '#dc3545',
+                    tension: 0.4,
+                    pointRadius: 8,
+                    pointHoverRadius: 12
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: {
+                    legend: {display: false},
+                    tooltip: {enabled: true}
+                },
+                scales: {
+                    x: {
+                        grid: {display: false},
+                        ticks: {color: '#6c757d', font: {weight: 'bold'}}
+                    },
+                    y: {
+                        grid: {color: '#f0f0f0'},
+                        beginAtZero: true,
+                        ticks: {color: '#6c757d', font: {weight: 'bold'}}
+                    }
+                }
+            }
+        });
+    </script>
+    <style>
+        .card {
+            transition: box-shadow .2s;
+            border-radius: 1.2rem;
+            background: #fff;
+            border: none;
+            min-width: 0;
+            min-height: 340px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .card:hover {
+            box-shadow: 0 0 2rem #0dcaf0;
+        }
+        .card-title {
+            font-size: 1.25rem;
+            letter-spacing: .5px;
+            margin-bottom: 1rem;
+        }
+        .card-body {
+            padding: 2rem 1.5rem 1.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .container-fluid {
+            min-height: 100vh;
+        }
+        .card ul {
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+        .card .mx-auto {
+            margin-bottom: .5rem;
+        }
+        @media (max-width: 991px) {
+            .card-body { padding: 1.2rem .5rem; }
+            .card-title { font-size: 1.1rem; }
+            .card { min-height: 280px; }
+        }
+        @media (max-width: 767px) {
+            .card { margin-bottom: 1.5rem; min-height: 220px; }
+            .row > [class^='col-'] { flex: 0 0 100%; max-width: 100%; }
+            .card-body { padding: 1rem .5rem; }
+            .card-title { font-size: 1rem; }
+        }
+        /* Paiements card centering and size */
+        .row > .col-12.col-md-6.offset-md-3.d-flex,
+        .row > .col-12.d-flex.justify-content-center {
+            justify-content: center !important;
+        }
+        .card-body .mx-auto canvas#paiementsChart {
+            width: 100% !important;
+            max-width: 400px !important;
+            margin: 0 auto;
+        }
+        @media (max-width: 991px) {
+            .card-body .mx-auto canvas#paiementsChart {
+                max-width: 100% !important;
+            }
+        }
+    </style>
+{% endblock %}

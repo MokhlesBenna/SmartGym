@@ -1,0 +1,11 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Nouvel Abonnement{% endblock %}
+
+{% block body %}
+    <h1 class="mb-4">Créer un nouvel abonnement</h1>
+
+    {{ include('abonnement/_form.html.twig') }}
+
+    <a href="{{ path('app_abonnement_index') }}" class="btn btn-link mt-3">Retour à la liste</a>
+{% endblock %}

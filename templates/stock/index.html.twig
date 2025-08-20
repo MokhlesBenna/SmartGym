@@ -1,0 +1,59 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Gestion des Stocks{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Liste des Stocks</h2>
+
+    <div class="mb-3 text-end">
+        <a href="{{ path('app_stock_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Ajouter un stock
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Catégorie</th>
+                <th>Quantité</th>
+                <th>Seuil</th>
+                <th>Produit associé</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for stock in stocks %}
+            <tr>
+                <td>{{ stock.nom }}</td>
+                <td>{{ stock.categorie }}</td>
+                <td>{{ stock.quantite }}</td>
+                <td>{{ stock.seuil }}</td>
+                <td>{{ stock.produit ? stock.produit.nom : '' }}</td>
+                <td class="d-flex gap-1">
+                    <a href="{{ path('app_stock_show', {'id': stock.id}) }}" class="btn btn-sm btn-outline-primary" title="Voir">
+                        <i class="bi bi-eye"></i>
+                    </a>
+                    <a href="{{ path('app_stock_edit', {'id': stock.id}) }}" class="btn btn-sm btn-outline-warning" title="Modifier">
+                        <i class="bi bi-pencil-square"></i>
+                    </a>
+                    <form method="post" action="{{ path('app_stock_delete', {'id': stock.id}) }}" 
+                          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce stock ?');" 
+                          style="display:inline-block;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ stock.id) }}">
+                        <button class="btn btn-sm btn-outline-danger" title="Supprimer">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6" class="text-center text-muted">Aucun stock trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Gestion des Forfaits{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Liste des forfaits disponibles</h2>
+
+    <div class="mb-3 text-end">
+        <a href="{{ path('admin_forfait_new') }}" class="btn btn-success">
+            <i class="bi bi-plus-circle"></i> Créer un nouveau forfait
+        </a>
+    </div>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Durée (mois)</th>
+                <th>Prix</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for forfait in forfaits %}
+                <tr>
+                    <td>{{ forfait.nom }}</td>
+                    <td>{{ forfait.dureeMois }}</td>
+                    <td>{{ forfait.prix }}</td>
+                    <td>{{ forfait.description }}</td>
+                    <td>
+                        <a href="{{ path('admin_forfait_show', {'id': forfait.id}) }}" class="btn btn-sm btn-outline-primary me-1"">
+                            <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="{{ path('admin_forfait_edit', {'id': forfait.id}) }}" class="btn btn-sm btn-outline-warning">
+                            <i class="bi bi-pencil-square"></i> 
+                        </a>
+                         <form method="post" action="{{ path('admin_forfait_delete', {'id': forfait.id}) }}" 
+                          onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce forfait ?');" 
+                          style="display:inline-block;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ forfait.id) }}">
+                        <button class="btn btn-sm btn-outline-danger" title="Supprimer">
+                            <i class="bi bi-trash"></i>
+                        </button>
+                    </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted">Aucun forfait trouvé.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

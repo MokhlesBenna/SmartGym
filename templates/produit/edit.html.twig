@@ -1,0 +1,25 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Modifier le produit{% endblock %}
+
+{% block body %}
+<div class="container mt-5">
+    <div class="card shadow rounded-3">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <center><h4 class="mb-0">Modifier le produit</h4></center>
+            <a href="{{ path('app_produit_index') }}" class="btn btn-light btn-sm">↩ Retour à la liste</a>
+        </div>
+        <div class="card-body">
+            {{ include('produit/_form.html.twig', {'button_label': 'Mettre à jour'}) }}
+        </div>
+        <div class="card-footer bg-light d-flex justify-content-center">
+            <form method="post" action="{{ path('app_produit_delete', {'id': produit.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce produit ?');">
+                <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ produit.id) }}">
+                <button class="btn btn-danger" type="submit">
+                    <i class="bi bi-trash"></i> Supprimer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

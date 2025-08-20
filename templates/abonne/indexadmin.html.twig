@@ -1,0 +1,54 @@
+{% extends 'baseBack.html.twig' %}
+
+{% block title %}Gestion des abonnés{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h2 class="mb-4">Liste des abonnés</h2>
+
+    <div class="mb-3 text-end">
+        <!-- No create button here, you can add one if needed -->
+    </div>
+
+    <table class="table table-hover table-bordered align-middle">
+        <thead class="table-dark">
+            <tr>
+                <th>Nom</th>
+                <th>Prénom</th>
+                <th>Sexe</th>
+                <th>Date de naissance</th>
+                <th>Sport</th>
+                <th>Type de forfait</th>
+                <th>Remarques santé</th>
+                <th>Date d'inscription</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for abonne in abonnes %}
+            <tr>
+                <td>{{ abonne.nom }}</td>
+                <td>{{ abonne.prenom }}</td>
+                <td>{{ abonne.sexe }}</td>
+                <td>{{ abonne.dateNaissance ? abonne.dateNaissance|date('Y-m-d') : '' }}</td>
+                <td>{{ abonne.sport }}</td>
+                <td>{{ abonne.forfait ? abonne.forfait.nom : '' }}</td>
+                <td>{{ abonne.remarquesSante }}</td>
+                <td>{{ abonne.dateInscription ? abonne.dateInscription|date('Y-m-d') : '' }}</td>
+                <td>{{ abonne.status }}</td>
+                <td>
+                    <a href="{{ path('app_admin_abonne_show', {'id': abonne.id}) }}" class="btn btn-sm btn-info">
+                        <i class="bi bi-eye"></i> 
+                    </a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="10" class="text-center text-muted">Aucun enregistrement trouvé.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
